@@ -1,7 +1,7 @@
 module Main (main) where
 import Data.Functor ((<$>))
-import Data.Map as Map
-import Data.List as List
+import qualified Data.Map as Map
+import qualified Data.List as List
 import Data.Ord (compare)
 import System.IO
    
