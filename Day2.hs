@@ -1,7 +1,7 @@
 module Main (main) where
-import Data.List
+import Data.List (maximum, minimum, elemIndices, elemIndex)
 import qualified Data.Map as Map
-import Data.Maybe
+import Data.Maybe (fromJust)
 import System.IO
    
 main = do  
@@ -17,6 +17,7 @@ helper a b | a == b = maximum(elemIndices b "roygbvroygbv") - minimum(elemIndice
            | d1 < 0 = maximum(elemIndices b "roygbvroygbv") - minimum(elemIndices a "roygbvroygbv")
            | otherwise = d1
                 where d1 = fromJust(elemIndex b "roygbvroygbv") - fromJust(elemIndex a "roygbvroygbv")
-                
+
+count :: String -> Map.Map (Char, Char) Int -> Int -> Int                
 count [a] m acc = acc
 count (a : b : xs) m acc = count (b : xs) m (acc + m Map.!(a, b))
