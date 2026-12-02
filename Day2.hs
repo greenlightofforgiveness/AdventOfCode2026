@@ -36,7 +36,7 @@ analyze2 s = show $ count2 str m k 'r' 0
                       k = Set.fromList $ Map.keys str                     
 
 count2 :: Map.Map Char Int -> Map.Map (Char, Char) Int -> Set.Set Char -> Char -> Int -> Int                
-count2 str m k prev acc | Set.size k == 1 = acc + 6 + (str Map.! prev - 1) * (m Map.! (prev, prev))
+count2 str m k prev acc | Set.size k == 1 = acc + (m Map.! ('r', 'r')) + (str Map.! prev - 1) * (m Map.! (prev, prev))
                         | otherwise = count2 str m (Set.delete prev k) now (acc + (str Map.! prev - 1) * (m Map.! (prev, prev)) + (m Map.! (prev, now)))
                                 where now = findMaxKey m prev (Set.toList (Set.delete prev k))
 
