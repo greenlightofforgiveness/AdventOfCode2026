@@ -12,11 +12,12 @@ analyze :: String -> String
 analyze s = show $ count ("r" ++ s) (Map.fromList $ zip pairs dist) 0
                 where pairs = [(a, b) | a <- "roygbv", b <- "roygbv"]
                       dist = map (\(a, b) -> helper a b) pairs
-                      
+
+helper :: Char -> Char -> Int                      
 helper a b | a == b = maximum(elemIndices b "roygbvroygbv") - minimum(elemIndices a "roygbvroygbv")
-           | d1 < 0 = maximum(elemIndices b "roygbvroygbv") - minimum(elemIndices a "roygbvroygbv")
-           | otherwise = d1
-                where d1 = fromJust(elemIndex b "roygbvroygbv") - fromJust(elemIndex a "roygbvroygbv")
+           | d < 0 = maximum(elemIndices b "roygbvroygbv") - minimum(elemIndices a "roygbvroygbv")
+           | otherwise = d
+                where d = fromJust(elemIndex b "roygbvroygbv") - fromJust(elemIndex a "roygbvroygbv")
 
 count :: String -> Map.Map (Char, Char) Int -> Int -> Int                
 count [a] m acc = acc
