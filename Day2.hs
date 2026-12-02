@@ -9,9 +9,9 @@ main = do
     putStrLn $ analyze contents
 
 analyze :: String -> String
-analyze s = show $ count ("r" ++ s) (Map.fromList $ zip dist ans) 0
-                where dist = [(a,b) | a <- "roygbv", b <- "roygbv"]
-                      ans = map (\(a, b) -> helper a b) dist
+analyze s = show $ count ("r" ++ s) (Map.fromList $ zip pairs dist) 0
+                where pairs = [(a, b) | a <- "roygbv", b <- "roygbv"]
+                      dist = map (\(a, b) -> helper a b) pairs
                       
 helper a b | a == b = maximum(elemIndices b "roygbvroygbv") - minimum(elemIndices a "roygbvroygbv")
            | d1 < 0 = maximum(elemIndices b "roygbvroygbv") - minimum(elemIndices a "roygbvroygbv")
