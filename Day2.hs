@@ -28,17 +28,18 @@ helper a b | a == b = maximum(elemIndices b "roygbvroygbv") - minimum(elemIndice
                 where d = fromJust(elemIndex b "roygbvroygbv") - fromJust(elemIndex a "roygbvroygbv")                 
 
 analyze2 :: String -> String
-analyze2 s = show $ count2 str m k 'r' 0
+analyze2 s = show $ count2 str m k cur (m Map.! ('r', cur)) 
                 where pairs = [(a, b) | a <- "roygbv", b <- "roygbv"]
                       dist = map (\(a, b) -> helper a b) pairs
                       m = Map.fromList $ zip pairs dist
                       str = Map.fromListWith (+) $ zip s (repeat 1)
-                      k = Set.fromList $ Map.keys str                     
+                      k = Set.fromList $ Map.keys str
+                      cur = findMaxDist m 'r' (Map.keys str)
 
 count2 :: Map.Map Char Int -> Map.Map (Char, Char) Int -> Set.Set Char -> Char -> Int -> Int                
-count2 str m k prev acc | Set.size k == 1 = acc + (m Map.! ('r', 'r')) + (str Map.! prev - 1) * (m Map.! (prev, prev))
+count2 str m k prev acc | Set.size k == 1 = acc + (str Map.! prev - 1) * (m Map.! (prev, prev))
                         | otherwise = count2 str m (Set.delete prev k) now (acc + (str Map.! prev - 1) * (m Map.! (prev, prev)) + (m Map.! (prev, now)))
-                                where now = findMaxKey m prev (Set.toList (Set.delete prev k))
+                                where now = findMaxDist m prev (Set.toList (Set.delete prev k))
 
-findMaxKey :: Map.Map (Char, Char) Int -> Char -> [Char] -> Char                             
-findMaxKey m prev k = fst $ (sortBy (\(_, a) (_, b) -> compare b a) $ map (\k -> (k, m Map.! (prev, k))) k) !! 0
+findMaxDist :: Map.Map (Char, Char) Int -> Char -> [Char] -> Char                             
+findMaxDist m prev k = fst $ (sortBy (\(_, a) (_, b) -> compare b a) $ map (\k -> (k, m Map.! (prev, k))) k) !! 0
