@@ -1,0 +1,22 @@
+module Main (main) where
+import Data.List
+import qualified Data.Map as Map
+import Data.Maybe
+import System.IO
+   
+main = do  
+    contents <- readFile "input.txt"
+    putStrLn $ analyze contents
+
+analyze :: String -> String
+analyze s = show $ count ("r" ++ s) (Map.fromList $ zip dist ans) 0
+                where dist = [(a,b) | a <- "roygbv", b <- "roygbv"]
+                      ans = map (\(a, b) -> helper a b) dist
+                      
+helper a b | a == b = maximum(elemIndices b "roygbvroygbv") - minimum(elemIndices a "roygbvroygbv")
+           | d1 < 0 = maximum(elemIndices b "roygbvroygbv") - minimum(elemIndices a "roygbvroygbv")
+           | otherwise = d1
+                where d1 = fromJust(elemIndex b "roygbvroygbv") - fromJust(elemIndex a "roygbvroygbv")
+                
+count [a] m acc = acc
+count (a : b : xs) m acc = count (b : xs) m (acc + m Map.!(a, b))
