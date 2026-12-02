@@ -11,12 +11,12 @@ main = do
     contents <- readFile "input.txt"
     putStrLn $ analyze1 contents
     putStrLn $ analyze2 contents
-    
+                     
 analyze1 :: String -> String
-analyze1 s = show $ count1 ("r" ++ s) (Map.fromList $ zip dist ans) 0
-                where dist = [(a,b) | a <- "roygbv", b <- "roygbv"]
-                      ans = map (\(a, b) -> helper a b) dist
-                      
+analyze1 s = show $ count1 ("r" ++ s) (Map.fromList $ zip pairs dist) 0
+                where pairs = [(a, b) | a <- "roygbv", b <- "roygbv"]
+                      dist = map (\(a, b) -> helper a b) pairs                      
+ 
 count1 :: String -> Map.Map (Char, Char) Int -> Int -> Int                
 count1 [a] m acc = acc
 count1 (a : b : xs) m acc = count1 (b : xs) m (acc + m Map.!(a, b))                      
@@ -25,7 +25,7 @@ helper :: Char -> Char -> Int
 helper a b | a == b = maximum(elemIndices b "roygbvroygbv") - minimum(elemIndices a "roygbvroygbv")
            | d < 0 = maximum(elemIndices b "roygbvroygbv") - minimum(elemIndices a "roygbvroygbv")
            | otherwise = d
-                where d = fromJust(elemIndex b "roygbvroygbv") - fromJust(elemIndex a "roygbvroygbv")                      
+                where d = fromJust(elemIndex b "roygbvroygbv") - fromJust(elemIndex a "roygbvroygbv")                 
 
 analyze2 :: String -> String
 analyze2 s = show $ count2 str m k 'r' 0
@@ -36,7 +36,7 @@ analyze2 s = show $ count2 str m k 'r' 0
                       k = Set.fromList $ Map.keys str                     
 
 count2 :: Map.Map Char Int -> Map.Map (Char, Char) Int -> Set.Set Char -> Char -> Int -> Int                
-count2 str m k prev acc | Set.size k == 1 = acc + 6 + (str Map.! prev - 1) * 6
+count2 str m k prev acc | Set.size k == 1 = acc + 6 + (str Map.! prev - 1) * (m Map.! (prev, prev))
                         | otherwise = count2 str m (Set.delete prev k) now (acc + (str Map.! prev - 1) * (m Map.! (prev, prev)) + (m Map.! (prev, now)))
                                 where now = findMaxKey m prev (Set.toList (Set.delete prev k))
 
