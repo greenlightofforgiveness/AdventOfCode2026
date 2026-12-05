@@ -19,6 +19,4 @@ analyze = show $ sum $ Set.toList $ Set.fromList $ concatMap ansStart $ concatMa
                       func8 x = x * 9
                       func9 x = x * 5
                       funcs = [func1, func2, func3, func4, func5, func6, func7, func8, func9]
-                      ans instr start = foldl (\x y -> (funcs !! y) x) start instr
-                      instrCand = [[a] | a <- [0 .. 8]]
-                      ansStart start = map (\x -> ans x start) instrCand
+                      ansStart start = map (\x -> (funcs !! x) start) [0 .. 8]
