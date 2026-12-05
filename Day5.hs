@@ -2,17 +2,16 @@ module Main (main) where
 import Data.Char (isDigit, digitToInt)
 import Numeric (showOct)
 import qualified Data.Set as Set
-import Data.List.Split (splitOn)
 
 main :: IO ()
 main = do
-    contents <- splitOn " " <$> readFile "input.txt"
+    contents <- words <$> readFile "input.txt"
     putStrLn $ analyze contents
     
 analyze s = (show $ sum $ Set.toList $ Set.fromList $ s1 ++ s2 ++ s3) ++ "\n" ++ 
             (show $ sum $ Set.toList $ iterate' (Set.fromList (ansStart 0)))
                 where funcs = map buildFuncs s
-                      ansStart start = map (\x -> (funcs !! x) start) [0 .. 8]
+                      ansStart start = [f start | f <- funcs]
                       iterate' x = let ans = Set.fromList $ filter (< 10000) (concatMap ansStart (Set.toList x)) in if Set.isSubsetOf ans x then x else iterate' (Set.union ans x)
                       s1 = ansStart 0
                       s2 = concatMap ansStart s1
