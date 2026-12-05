@@ -8,7 +8,7 @@ main = do
     contents <- lines <$> readFile "input.txt"
     putStrLn $ analyze
     
-analyze = show $ sum $ Set.toList $ Set.fromList $ map ans instrCand1 ++ map ans instrCand2 ++ map ans instrCand3
+analyze = show $ sum $ Set.toList $ Set.fromList $ concatMap ansStart $ concatMap ansStart $ ansStart 0
                 where func1 x = read (map (\c -> if (c == '0') then '9' else c) (show x)) :: Int
                       func2 x = x `div` 10
                       func3 x = read (map (\c -> if (c == '1') then '9' else c) (show x)) :: Int
@@ -19,7 +19,6 @@ analyze = show $ sum $ Set.toList $ Set.fromList $ map ans instrCand1 ++ map ans
                       func8 x = x * 9
                       func9 x = x * 5
                       funcs = [func1, func2, func3, func4, func5, func6, func7, func8, func9]
-                      ans instr = foldl (\x y -> (funcs !! y) x) 0 instr
-                      instrCand1 = [[a] | a <- [0 .. 8]]
-                      instrCand2 = [[a, b] | a <- [0 .. 8], b <- [0 .. 8]]
-                      instrCand3 = [[a, b, c] | a <- [0 .. 8], b <- [0 .. 8], c <- [0 .. 8]]
+                      ans instr start = foldl (\x y -> (funcs !! y) x) start instr
+                      instrCand = [[a] | a <- [0 .. 8]]
+                      ansStart start = map (\x -> ans x start) instrCand
