@@ -8,7 +8,8 @@ main = do
     contents <- lines <$> readFile "input.txt"
     putStrLn $ analyze
     
-analyze = show $ sum $ Set.toList $ Set.fromList $ concatMap ansStart $ concatMap ansStart $ ansStart 0
+analyze = (show $ sum $ Set.toList $ Set.fromList $ concatMap ansStart $ concatMap ansStart $ ansStart 0) ++ "\n" ++
+          (show $ sum $ Set.toList $ iterate' (Set.fromList (ansStart 0)))
                 where func1 x = read (map (\c -> if (c == '0') then '9' else c) (show x)) :: Int
                       func2 x = x `div` 10
                       func3 x = read (map (\c -> if (c == '1') then '9' else c) (show x)) :: Int
@@ -20,3 +21,4 @@ analyze = show $ sum $ Set.toList $ Set.fromList $ concatMap ansStart $ concatMa
                       func9 x = x * 5
                       funcs = [func1, func2, func3, func4, func5, func6, func7, func8, func9]
                       ansStart start = map (\x -> (funcs !! x) start) [0 .. 8]
+                      iterate' x = let ans = Set.fromList $ filter (< 10000) (concatMap ansStart (Set.toList x)) in if Set.isSubsetOf ans x then x else iterate' ans
